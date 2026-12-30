@@ -11,9 +11,12 @@ globalThis.ACH=[
 ['hero','Give me the ball','Win a final by choosing to win it yourself',S=>L(S,'f').some(x=>x[4]&&x[5]&&!/relegation/.test(x[2]))]]],
 ['Numbers',[
 ['thirty','Thirty','Score 30 goals in a season, or keep 20 clean sheets',S=>S.hist.some(h=>out(S,h)>=(D(S)?20:30))],
-['boot','Golden','Win a Golden Boot, a Golden Glove or Defender of the Year',S=>aw(S,/Golden (Boot|Glove)|Defender of the Year/).length>0],
+['boot','Golden','Win a Golden Boot, a Golden Glove, a Playmaker Award or Defender of the Year',S=>aw(S,/Golden (Boot|Glove)|Playmaker Award|Defender of the Year/).length>0],
 ['big','Three hundred','Score 300 goals in a career, or keep 200 clean sheets',S=>tot(S)>=(D(S)?200:300)],
 ['huge','Five hundred','Score 500 goals in a career, or keep 300 clean sheets',S=>tot(S)>=(D(S)?300:500)],
+['give','Somebody had to pass it','Give 200 assists in a career',S=>S.totals.assists>=200],
+['last','The last pass','Give 15 assists in one season',S=>S.hist.some(h=>h.assists>=15)],
+['tenten','Ten and ten','Score 10 goals and give 10 assists in the same season',S=>S.hist.some(h=>h.goals>=10&&h.assists>=10)],
 ['games','Eight hundred Saturdays','Play 800 games',S=>S.totals.apps>=800],
 ['caps','A hundred times','Win 100 caps',S=>S.caps>=100],
 ['eight','Eight out of ten','Finish a season with a rating of 8.0 or more',S=>S.hist.some(h=>h.rating>=8&&h.share>.4)],
