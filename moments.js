@@ -46,11 +46,12 @@ globalThis.MOMENTS=[
 {g:"*",t:"Not fully fit",x:"The physio gives you a look before {opp}. The manager does not ask, he just waits.",o:[{t:"Play",a:-1,k:0.5,win:{b:18,form:0.2},lose:{risk:12,m:-6},r:["Ninety minutes on one leg. He will remember it.","You heard it before you felt it."]},{t:"Tell the truth",a:-1,k:0.75,win:{risk:-8,m:4},lose:{b:-12},r:["A week off. You came back flying.","He nodded. {mate} played, and played well."]},{t:"Offer to start on the bench",safe:1,a:-1,k:0.88,win:{risk:-4,m:3},lose:{m:-3},r:["Twenty minutes, no pain. The doctor would like to shake your hand.","You never got off the bench."]}]},
 {g:"*",young:1,t:"Your first start",x:"The teamsheet has your name on it. Your parents are in the wrong stand.",o:[{t:"Keep it simple",a:-1,k:0.62,win:{b:13,m:6,form:0.15},lose:{m:-8},r:["Seven out of ten, and nobody asked how old you were.","Nerves. Everyone has one of these."]},{t:"Show them who you are",a:-1,k:0.38,win:{m:24,b:8,form:0.3},lose:{b:-12,m:-6},r:["They learned your song on the way home.","You tried everything once. Nothing worked twice."]},{t:"Ask the oldest one where to stand",safe:1,a:-1,k:0.88,win:{dev:0.05,b:3},lose:{m:-3},r:["He told you, and then he told you when. It was like cheating.","He did not know either. He has been hiding it for years."]}]},
 ];
+// every pair: do it together, or do it yourself
 globalThis.FINALTXT={
-GK:['Trust your positioning and your team','Play the sweeper, start the attacks, own the box'],
-DEF:['Do your job: nothing gets past you','Take their best player out of the game yourself'],
-MID:['Keep the ball, keep your shape','Demand every ball and run the game'],
-ATT:['Make the runs, trust the pass','Give me the ball. I’ll win it.']};
+GK:[['Trust your positioning and your team','Play the sweeper, start the attacks, own the box'],['Keep it simple and keep it out','Come for every ball that is in the air'],['Talk to your defenders all night','Stand still, and make them shoot at you']],
+DEF:[['Do your job: nothing gets past you','Take their best player out of the game yourself'],['Stay together, ten metres apart','Go forward for every corner, and mean it'],['Block, clear, and block again','Step out and win the ball in their half']],
+MID:[['Keep the ball, keep your shape','Demand every ball and run the game'],['Pass, move, and let them get tired','Look for the pass that wins it'],['Close the middle together','Go past them on your own']],
+ATT:[['Make the runs, trust the pass','Give me the ball. I’ll win it.'],['Pull them away and leave the space for the others','Shoot the first time you see the goal'],['Defend from the front, all together','Take on the last man, every time']]};
 // ---- second set. [option, attribute, chance, win, lose, good, bad]; the third option is always the safe one.
 // when: s = the player, z = this season (pos, n, opp strengths); opp: who the match is against
 {const M=(g,t,x,o,more)=>({g,t,x,...more,o:o.map((q,i)=>({t:q[0],a:q[1],k:i==2?.88:q[2],...(i==2?{safe:1}:{}),win:q[3],lose:q[4],r:[q[5],q[6]]}))});
