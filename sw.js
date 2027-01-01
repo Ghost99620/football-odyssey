@@ -1,5 +1,5 @@
 // lets the game open without internet. The page itself always comes from the network when there is one, so updates arrive at once.
-const V='fo-1798841601',FILES=['./','england.js?v=1798841601','world.js?v=1798841601','cards.js?v=1798841601','moments.js?v=1798841601','roles.js?v=1798841601','life.js?v=1798841601','engine.js?v=1798841601','story.js?v=1798841601','ach.js?v=1798841601','trophy.js?v=1798841601','ui.js?v=1798841601','icon.png?v=1798841601','app.webmanifest'];
+const V='fo-1798847239',FILES=['./','england.js?v=1798847239','world.js?v=1798847239','cards.js?v=1798847239','moments.js?v=1798847239','roles.js?v=1798847239','life.js?v=1798847239','engine.js?v=1798847239','story.js?v=1798847239','ach.js?v=1798847239','trophy.js?v=1798847239','ui.js?v=1798847239','icon.png?v=1798847239','app.webmanifest'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=V&&x!='fo-fonts'&&x!='fo-trophies').map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!='GET')return;const u=new URL(r.url);
